@@ -1,0 +1,34 @@
+[package]
+name = "my-files-rust"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[package.metadata.android]
+package = "com.aistudio.myfiles.rust"
+label = "My Files"
+build_targets = ["aarch64-linux-android"]
+fullscreen = false
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 30
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.READ_EXTERNAL_STORAGE"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.WRITE_EXTERNAL_STORAGE"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.MANAGE_EXTERNAL_STORAGE"
+
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"
+launch_mode = "singleTask"
+config_changes = "orientation|keyboardHidden|screenSize"
